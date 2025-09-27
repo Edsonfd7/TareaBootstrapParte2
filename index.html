@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Bootstrap parte 2 Tarea</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    /* Cambia el color de todos los <p> y <h2> dentro de #target-section y de todos los elementos
+       que aparecen después en el DOM (hermanos posteriores). Modifica el valor de color abajo. */
+    section#target-section p,
+    section#target-section h2,
+    section#target-section h3,
+    section#target-section ~ * p,
+    section#target-section ~ * h2,
+    section#target-section ~ * h3 {
+      color: #2b6cb0; /* <- Cambia este valor por el color que quieras (hex, nombre, rgb) */
+    }
+  </style>
+</head>
+<body>
+  <div class="container my-5">
+    <div class="row justify-content-center">
+      <div class="col-12 col-md-8">
+        <div id="demo" class="carousel slide carrusel-personalizado" data-bs-ride="carousel">
+
+        <div class="carousel-indicators">
+          <button type="button" data-bs-target="#demo" data-bs-slide-to="0" class="active"></button>
+          <button type="button" data-bs-target="#demo" data-bs-slide-to="1"></button>
+          <button type="button" data-bs-target="#demo" data-bs-slide-to="2"></button>
+        </div>
+
+        <div class="carousel-inner">
+          <!-- Imagen 1 -->
+          <div class="carousel-item active">
+            <div class="container d-flex justify-content-center">
+              <img src="imgs/img1.jpg" alt="Pintura de angeles" title="Pintura de ángeles" class="d-block img-fluid border border-3 border-dark rounded" data-bs-toggle="modal" data-bs-target="#modal1">
+            </div>
+          </div>
+          <!-- Imagen 2 -->
+          <div class="carousel-item">
+            <div class="container d-flex justify-content-center">
+              <img src="imgs/img2.jpg" alt="Pintura de estatuas" title="Pintura de estatuas" class="d-block img-fluid border border-3 border-dark rounded" data-bs-toggle="modal" data-bs-target="#modal2">
+            </div>
+          </div>
+          <!-- Imagen 3 -->
+          <div class="carousel-item">
+            <div class="container d-flex justify-content-center">
+              <img src="imgs/img3.jpg" alt="Pintura abstracta" title="Pintura abstracta" class="d-block img-fluid border border-3 border-dark rounded" data-bs-toggle="modal" data-bs-target="#modal3">
+            </div>
+          </div>
+        </div>
+
+        <button class="carousel-control-prev" type="button" data-bs-target="#demo" data-bs-slide="prev">
+          <span class="carousel-control-prev-icon"></span>
+        </button>
+        <button class="carousel-control-next" type="button" data-bs-target="#demo" data-bs-slide="next">
+          <span class="carousel-control-next-icon"></span>
+        </button>
+        </div>
+      </div>
+      <!-- Controls column next to the carousel (will scroll with the page) -->
+      <div class="col-12 col-md-4 mt-3 mt-md-0">
+        <div class="card p-3">
+          <div class="mb-3">
+            <label for="popoverInput" class="form-label">Popover</label>
+            <input id="popoverInput" type="text" class="form-control" value="popover" data-bs-toggle="popover" data-bs-content="Este es el contenido del popover." data-bs-placement="right" data-bs-trigger="focus">
+          </div>
+          <div class="d-grid mb-2">
+            <button id="offcanvasBtn" class="btn btn-outline-secondary" type="button" data-bs-toggle="offcanvas" data-bs-target="#leftOffcanvas" aria-controls="leftOffcanvas">Abrir offcanvas</button>
+          </div>
+          <div class="d-grid mb-2">
+            <button id="toastBtn" type="button" class="btn btn-primary">Mostrar toast</button>
+          </div>
+          <div class="d-grid">
+            <button id="scrollBtn" type="button" class="btn btn-secondary">Ir abajo</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 1 -->
+  <div class="modal fade" id="modal1" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Pintura de ángeles</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+         El primero de los premios consecutivos MTG Chesley que gana Ryan Yee, 
+         Fruto del primer árbol es el ejemplo por excelencia de una obra de arte increíble
+          en una tarjeta que quizás nunca hayas visto.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 2 -->
+  <div class="modal fade" id="modal2" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Pintura de estatuas</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+        Si alguna vez hubo una obra de arte de Magic Online que desearía que se imprimiera en papel,
+         es ésta. La estrella de la lista de reserva recibió esta nueva obra de arte en 2017 solo en 
+        formato digital y ganó el premio Spectrum Gold en la primavera del año siguiente..
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Modal 3 -->
+  <div class="modal fade" id="modal3" tabindex="-1" aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title">Pintura abstracta</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+        </div>
+        <div class="modal-body">
+          El look de Lindsey Epifanía sublime from Core Set 2021 ganó la última iteración del
+           codiciado premio Chesley en el grupo ‘Gaming Related Illustration’ y se une a una larga 
+           tradición de obras de arte mágicas
+           que dominan la categoría tanto en nominaciones como en victorias durante la última década. .
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- (Controls moved into a column next to the carousel) -->
+  <!-- Toast container -->
+  <div class="position-fixed bottom-0 end-0 p-3" style="z-index: 1080;">
+    <div id="liveToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <strong class="me-auto">Notificación</strong>
+        <small class="text-muted">ahora</small>
+        <button type="button" class="btn-close ms-2 mb-1" data-bs-dismiss="toast" aria-label="Cerrar"></button>
+      </div>
+      <div class="toast-body">
+        Este es un toast activado por el botón derecho.
+      </div>
+    </div>
+  </div>
+
+  <!-- Target section for scrollspy/button -->
+  <section id="target-section" class="container my-5" style="padding-top: 6rem; padding-bottom: 6rem;">
+    <h2>Sección de destino</h2>
+    <p>Aquí es donde te desplazas cuando presionas el botón "Ir abajo". Puedes poner más contenido aquí para probar el ScrollSpy.</p>
+    <p>Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+  </section>
+  <script>
+    // Inicializar tooltips, popovers y toast
+    document.addEventListener('DOMContentLoaded', function () {
+      // Tooltips: elementos que tengan title
+      var tooltipTriggerList = [].slice.call(document.querySelectorAll('[title]'))
+      tooltipTriggerList.forEach(function (el) {
+        new bootstrap.Tooltip(el)
+      })
+
+      // Popovers: elementos con data-bs-toggle="popover"
+      var popoverTriggerList = [].slice.call(document.querySelectorAll('[data-bs-toggle="popover"]'))
+      popoverTriggerList.forEach(function (el) {
+        new bootstrap.Popover(el)
+      })
+
+      // Toast: inicializar y asignar evento al botón derecho
+      var toastEl = document.getElementById('liveToast')
+      if (toastEl) {
+        var toastInstance = new bootstrap.Toast(toastEl)
+        var toastBtn = document.getElementById('toastBtn')
+        if (toastBtn) {
+          toastBtn.addEventListener('click', function () {
+            toastInstance.show()
+          })
+        }
+      }
+
+      // Select en el footer: actualizar display y mostrar toast con la selección
+      var numberSelect = document.getElementById('numberSelect')
+      var numberDisplay = document.getElementById('numberDisplay')
+      if (numberSelect && numberDisplay) {
+        numberSelect.addEventListener('change', function () {
+          var val = numberSelect.value
+          numberDisplay.textContent = 'Seleccionado: ' + val
+          var liveToastEl = document.getElementById('liveToast')
+          if (liveToastEl) {
+            var toastBody = liveToastEl.querySelector('.toast-body')
+            if (toastBody) toastBody.textContent = 'Has seleccionado el número ' + val
+            var t = new bootstrap.Toast(liveToastEl)
+            t.show()
+          }
+        })
+      }
+
+        // Scroll button: smooth scroll hacia la sección objetivo
+        var scrollBtn = document.getElementById('scrollBtn')
+        var target = document.getElementById('target-section')
+        if (scrollBtn && target) {
+          scrollBtn.addEventListener('click', function () {
+            target.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          })
+        }
+
+        // ScrollSpy removed because controls nav was moved next to the carousel
+
+        // Footer form: manejar submit para evitar envío real y mostrar feedback mediante el toast
+        var footerForm = document.getElementById('footerForm')
+        if (footerForm) {
+          footerForm.addEventListener('submit', function (evt) {
+            evt.preventDefault()
+            // Mostrar el toast como confirmación
+            var liveToastEl = document.getElementById('liveToast')
+            if (liveToastEl) {
+              var toastBody = liveToastEl.querySelector('.toast-body')
+              if (toastBody) toastBody.textContent = 'Formulario enviado correctamente.'
+              var t = new bootstrap.Toast(liveToastEl)
+              t.show()
+            } else {
+              console.log('Formulario enviado')
+            }
+            footerForm.reset()
+          })
+        }
+      })
+    </script>
+
+    <!-- Footer with a simple login form -->
+    <footer class="bg-dark text-white mt-5">
+      <div class="container py-4">
+        <form id="footerForm" class="row g-2 align-items-center" novalidate>
+          <div class="col-12 col-md-4">
+            <label for="username" class="form-label visually-hidden">Nombre de usuario</label>
+            <input id="username" name="username" type="text" class="form-control" placeholder="Nombre de usuario" required>
+          </div>
+          <div class="col-12 col-md-4">
+            <label for="password" class="form-label visually-hidden">Contraseña</label>
+            <input id="password" name="password" type="password" class="form-control" placeholder="Contraseña" required>
+          </div>
+          <div class="col-12 col-md-4">
+            <button type="submit" class="btn btn-primary w-100">Entrar</button>
+          </div>
+        </form>
+        <div class="row mt-3">
+          <div class="col-12 col-md-6">
+            <label for="numberSelect" class="form-label">Elige un número</label>
+            <select id="numberSelect" class="form-select">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+            </select>
+          </div>
+          <div class="col-12 col-md-6 d-flex align-items-end">
+            <p id="numberDisplay" class="mb-0">Seleccionado: 1</p>
+          </div>
+        </div>
+      </div>
+      <div class="container mt-3">
+  <h2>Checkboxes</h2>
+  <p>checkbox</p>
+  <p>opcion 3 desactivada</p>
+  <form action="/action_page.php">
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="check1" name="option1" value="something" checked>
+      <label class="form-check-label" for="check1">Option 1</label>
+    </div>
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" id="check2" name="option2" value="something">
+      <label class="form-check-label" for="check2">Option 2</label>
+    </div>
+    <div class="form-check">
+      <input type="checkbox" class="form-check-input" disabled>
+      <label class="form-check-label">Option 3</label>
+    </div>
+    <button type="submit" class="btn btn-primary mt-3">Submit</button>
+  </form>
+</div>
+    </footer>
+
+    <!-- Offcanvas from the left -->
+    <div class="offcanvas offcanvas-start" tabindex="-1" id="leftOffcanvas" aria-labelledby="leftOffcanvasLabel">
+    <div class="offcanvas-header">
+      <h5 class="offcanvas-title" id="leftOffcanvasLabel">Panel lateral</h5>
+      <button type="button" class="btn-close text-reset" data-bs-dismiss="offcanvas" aria-label="Close"></button>
+    </div>
+    <div class="offcanvas-body">
+      <p>Contenido del offcanvas. Puedes añadir enlaces, botones o cualquier otro contenido aquí.</p>
+      <ul class="list-unstyled">
+        <li><a href="#">Enlace 1</a></li>
+        <li><a href="#">Enlace 2</a></li>
+        <li><a href="#">Enlace 3</a></li>
+      </ul>
+    </div>
+  </div>
+  
+  <div class="container mt-3">
+  <h2>Custom Range</h2>
+  <form action="/action_page.php">
+    <label for="customRange" class="form-label">Custom range</label>
+    <input type="range" class="form-range" id="customRange" name="points">
+    
+    <button type="submit" class="btn btn-primary mt-3">Submit</button>
+  </form>
+</div>
+<div class="container mt-3">
+  <h2>Input Group</h2>
+  <p>The .input-group class is a container to enhance an input by adding an icon, text or a button in front or behind the input field as a "help text".</p>
+  <p>Use the .input-group-text class to style the specified help text.</p>
+  
+  <form action="/action_page.php">
+    <div class="input-group mb-3">
+      <span class="input-group-text">@</span>
+      <input type="text" class="form-control" placeholder="Username" name="usrname">
+    </div>
+
+    <div class="input-group mb-3">
+      <input type="text" class="form-control" placeholder="Your Email" name="email">
+      <span class="input-group-text">@example.com</span>
+    </div>
+    
+    <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+<div class="container mt-3">
+  <h2>Floating Labels - Inputs</h2>
+  <p>Click inside the input field to see the floating label effect:</p>
+  <form action="/action_page.php">
+    <div class="form-floating mb-3 mt-3">
+      <input type="text" class="form-control" id="email" placeholder="Enter email" name="email">
+      <label for="email">Email</label>
+    </div>
+    <div class="form-floating mt-3 mb-3">
+      <input type="text" class="form-control" id="pwd" placeholder="Enter password" name="pswd">
+      <label for="pwd">Password</label>
+    </div>
+    <div class="container mt-3">
+  <h3>Form Validation</h3>
+  <p>Try to submit the form.</p>
+    
+  <form action="/action_page.php" class="was-validated">
+    <div class="mb-3 mt-3">
+      <label for="uname" class="form-label">Username:</label>
+      <input type="text" class="form-control" id="uname" placeholder="Enter username" name="uname" required>
+      <div class="valid-feedback">Valid.</div>
+      <div class="invalid-feedback">Please fill out this field.</div>
+    </div>
+    <div class="mb-3">
+      <label for="pwd" class="form-label">Password:</label>
+      <input type="password" class="form-control" id="pwd" placeholder="Enter password" name="pswd" required>
+      <div class="valid-feedback">Valid.</div>
+      <div class="invalid-feedback">Please fill out this field.</div>
+    </div>
+    <div class="form-check mb-3">
+      <input class="form-check-input" type="checkbox" id="myCheck"  name="remember" required>
+      <label class="form-check-label" for="myCheck">I agree on blabla.</label>
+      <div class="valid-feedback">Valid.</div>
+      <div class="invalid-feedback">Check this checkbox to continue.</div>
+    </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+  </form>
+</div>
+</body>
+</html>

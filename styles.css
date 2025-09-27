@@ -1,0 +1,45 @@
+/* 1. Limitamos el contenedor del carrusel */
+.carrusel-personalizado {
+    width: 700px;
+    height: 500px;
+}
+
+/* 2. Forzamos que los items del carrusel ocupen el espacio exacto */
+.carousel-item {
+    width: 700px;
+    height: 500px;
+}
+
+/* 3. Forzamos que la imagen dentro del item ocupe el espacio EXACTO */
+.carousel-item img {
+   width: 700px;
+    height: 500px;
+    /* Esta propiedad asegura que la imagen llene el espacio, forzando la distorsión */
+    object-fit: fill; 
+}
+body {
+    background-color: #051521; /* ¡Este es el color que elegiste! */
+}
+target-section h2{
+    color: aliceblue;
+}
+
+/* Global: hide vertical scrollbar but keep scrolling */
+html, body {
+  /* permite scroll pero evita efectos extra */
+  height: 100%;
+  overflow-y: auto;               /* mantener la capacidad de scroll */
+  -ms-overflow-style: none;       /* IE 10+ */
+  scrollbar-width: none;          /* Firefox */
+}
+
+    .bg-dark text-white mt-5 {
+    position: fixed;
+    left: 0;
+    bottom: 0;
+    width: 100%;
+    background-color: blue;
+    color: white;
+    text-align: center;
+}
+
